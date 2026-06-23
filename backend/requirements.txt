@@ -1,0 +1,33 @@
+# 8D Solution Agent — Backend Dependencies
+
+# Azure AI Foundry
+azure-ai-projects>=1.0.0
+azure-ai-agents>=1.0.0
+azure-identity>=1.15.0
+
+# Azure AI Search (RAG)
+azure-search-documents>=11.4.0
+
+# Azure OpenAI (Embeddings)
+openai>=1.30.0
+
+# FastAPI
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.6.0
+
+# PowerPoint parsing
+python-pptx>=0.6.23
+
+# Prompt library (YAML config — FR-003, NFR-008)
+PyYAML>=6.0.1
+
+# Environment & utilities
+python-dotenv>=1.0.0
+rich>=13.7.0
+
+# Testing
+pytest>=8.0.0
+pytest-cov>=4.1.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0
