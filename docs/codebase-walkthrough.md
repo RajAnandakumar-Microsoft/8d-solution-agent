@@ -1,6 +1,6 @@
 # Codebase Walkthrough — 8D Solution Agent (PoC)
 
-> **Audience:** Partner engineering team (IBM / Neudesic) picking up the
+> **Audience:** Partner engineering team picking up the
 > PoC for containerization, hardening, and Phase 1 delivery.
 >
 > **Companion docs:**
@@ -25,7 +25,7 @@ Three ways to consume it, depending on your role:
 | Run the PoC locally in 10 minutes | [§ Quick start](#-quick-start) |
 | Sit in on the deep-dive call | [§ Deep-dive agenda](#2-deep-dive-agenda-90-min) + skim § 4–7 |
 | Onboard a new dev to the codebase | § 3 (mental model) → § 4–7 (tour) → § 8 (tests) |
-| Plan Phase 1 work | [§ 9 Handoff backlog](#9-handoff-backlog-what-ibm-owns) |
+| Plan Phase 1 work | [§ 9 Handoff backlog](#9-handoff-backlog--what-the-partner-owns) |
 | Look up "where is X?" | [§ 10 File index](#10-file-index-quick-reference) |
 
 ### Quick start
@@ -136,7 +136,7 @@ and load the task pane. Key things to point out:
 - `<Id>19ea88aa-5811-4717-acf9-29240b6a2dc0</Id>` — fresh GUID (was a
   placeholder in earlier drafts).
 - `<SourceLocation>` points at `taskpane.html` served by webpack-dev-server on
-  `https://localhost:3000`. **IBM will repoint this for hosted environments.**
+  `https://localhost:3000`. **The partner will repoint this for hosted environments.**
 - Ribbon button: Home tab → **8D Assistant**.
 
 ### `addin/webpack.config.js` *(2.1 KB)*
@@ -251,7 +251,7 @@ FastAPI app + endpoints. Walk the partner through:
   | POST | `/parse-file` | Server-side PPTX extraction (tables, groups) |
   | GET | `/admin/prompts` | Return current YAML + version |
   | PUT | `/admin/prompts` | Replace YAML (Bearer-token gated) |
-  | POST | `/search` | **Stub** — returns empty; reserved for IBM |
+  | POST | `/search` | **Stub** — returns empty; reserved for the partner |
 
 - **`_require_admin_token()` Depends()** — three states:
   - admin API disabled → `404` (don't even acknowledge the route)
@@ -324,7 +324,7 @@ shapes — things Office.js can't see. Called by `POST /parse-file`.
 ### `backend/agent/session.py` *(4.3 KB)*
 
 In-memory `dict[session_id, list[ChatTurn]]` with TTL. **This is your first
-IBM TODO** — replace with Redis or Cosmos. Interface is small; the swap is
+partner TODO** — replace with Redis or Cosmos. Interface is small; the swap is
 mechanical.
 
 ### `backend/agent/config.py` *(4.4 KB)*
@@ -459,7 +459,7 @@ Set `LOG_LEVEL=DEBUG` to see prompt rendering details.
 
 ---
 
-## 9. Handoff backlog — what IBM owns
+## 9. Handoff backlog — what the partner owns
 
 | Priority | Item | Notes |
 |---|---|---|

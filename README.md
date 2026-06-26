@@ -2,6 +2,14 @@
 
 A PowerPoint-embedded AI coaching agent for the 8D problem-solving methodology, built on Azure AI Foundry.
 
+> [!IMPORTANT]
+> **Proof of concept — not for production use.** This is an experimental PoC
+> shared for evaluation and collaboration. It is provided **as-is, without
+> warranty or support**, and has **not** been hardened for production (no SLAs,
+> scale, or security guarantees). It is **not an official Microsoft product**
+> and is not endorsed by or affiliated with Microsoft. Any trademarks are the
+> property of their respective owners.
+
 ## Overview
 
 The 8D Solution Agent guides quality engineers through the Eight Disciplines (D0–D8) of structured problem solving. It operates as a **challenger and coach** within a PowerPoint task pane — asking probing questions, surfacing gaps, and suggesting structured guidance while keeping the human in control.
@@ -153,7 +161,7 @@ curl -X PUT http://localhost:8000/admin/prompts \
   --data-binary @backend/prompts/golden_prompts.yaml
 ```
 
-**Production note (IBM):** PUT-reload is in-process; in a multi-worker
+**Production note:** PUT-reload is in-process; in a multi-worker
 deployment, each worker reloads independently. For multi-worker hot updates,
 move the YAML to shared config storage (e.g., Azure App Configuration or a
 blob) and poll/watch.

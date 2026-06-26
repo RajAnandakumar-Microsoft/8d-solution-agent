@@ -112,7 +112,7 @@ def _require_admin_token(authorization: str | None = Header(default=None)) -> No
 
     The admin API is opt-in via ``ENABLE_ADMIN_API`` and additionally requires
     a matching ``PROMPT_ADMIN_TOKEN``. The token gate keeps the surface safe
-    by default — IBM can swap in a richer auth scheme (MSAL, OBO) later
+    by default — the partner can swap in a richer auth scheme (MSAL, OBO) later
     without changing this contract.
     """
     if not config.admin.enable_admin_api:
@@ -287,7 +287,7 @@ async def search_historical(request: SearchRequest) -> SearchResponse:
 
     The PoC delegates retrieval to Foundry IQ (bound to the agent on the
     Azure AI Foundry side). This endpoint is kept as a partner-facing
-    surface for IBM to wire to Azure AI Search if they replace Foundry IQ.
+    surface for the partner to wire to Azure AI Search if they replace Foundry IQ.
     """
     return SearchResponse(
         results=[],
